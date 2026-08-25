@@ -99,7 +99,7 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
 /* ===== Services ===== */
 .services{padding:clamp(30px,5vh,50px) 0}
 .services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.service-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px;text-align:center;transition:border-color .25s,background .25s}
+.service-card{display:block;background:var(--surface);color:inherit;text-decoration:none;border:1px solid var(--border);border-radius:var(--radius);padding:18px 16px;text-align:center;transition:border-color .25s,background .25s}
 .service-card:hover{border-color:var(--border-2);background:var(--surface-2)}
 .service-icon{width:48px;height:48px;border-radius:12px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:700;font-size:18px;font-family:var(--mono);letter-spacing:-0.02em}
 .service-card h3{font-size:16px;font-weight:600;margin-bottom:6px}
@@ -289,7 +289,7 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>
       App Store 下载
     </a>
-    <a href="#pricing" class="btn btn-secondary" data-od-id="cta-hero-secondary">
+    <a href="https://play.google.com/store/apps/details?id=com.liutimo.bitmanager" target="_blank" rel="noopener" class="btn btn-secondary" data-od-id="cta-hero-secondary">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.39 12l2.308-2.491zM5.864 2.658L16.802 8.99l-2.303 2.303-8.635-8.635z"/></svg>
       Google Play
     </a>
@@ -305,26 +305,26 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
       <p>不再为每个下载工具单独开浏览器标签页。BitManager 原生支持主流 BT 与多协议下载客户端。</p>
     </div>
     <div class="services-grid">
-      <div class="service-card" data-od-id="service-qbt">
+      <a href="https://www.qbittorrent.org/" target="_blank" rel="noopener" class="service-card" data-od-id="service-qbt">
         <div class="service-icon"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/qbittorrent.svg" alt="qBittorrent" style="width:28px;height:28px;"></div>
         <h3>qBittorrent</h3>
         <p>全功能 BitTorrent 客户端，WebUI 全接口支持</p>
-      </div>
-      <div class="service-card" data-od-id="service-transmission">
+      </a>
+      <a href="https://transmissionbt.com/" target="_blank" rel="noopener" class="service-card" data-od-id="service-transmission">
         <div class="service-icon"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/transmission.svg" alt="Transmission" style="width:28px;height:28px;"></div>
         <h3>Transmission</h3>
         <p>轻量高效，RPC 协议完整对接</p>
-      </div>
-      <div class="service-card" data-od-id="service-deluge">
+      </a>
+      <a href="https://deluge-torrent.org/" target="_blank" rel="noopener" class="service-card" data-od-id="service-deluge">
         <div class="service-icon"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/deluge.svg" alt="Deluge" style="width:28px;height:28px;"></div>
         <h3>Deluge</h3>
         <p>跨平台 BT 客户端，Daemon 远程管理</p>
-      </div>
-      <div class="service-card" data-od-id="service-aria2">
+      </a>
+      <a href="https://aria2.github.io/" target="_blank" rel="noopener" class="service-card" data-od-id="service-aria2">
         <div class="service-icon"><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/aria2.svg" alt="Aria2" style="width:28px;height:28px;"></div>
         <h3>Aria2</h3>
         <p>多协议下载利器，HTTP / FTP / BT / 磁力</p>
-      </div>
+      </a>
     </div>
   </div>
 </section>
@@ -533,51 +533,6 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
 
 <script>
 (function(){
-  /* ---- Full Page Scroll ---- */
-  var sections=document.querySelectorAll('section');
-  var footer=document.querySelector('.footer');
-  var snapPoints=[];
-  sections.forEach(function(s){snapPoints.push(s.offsetTop)});
-  if(footer)snapPoints.push(footer.offsetTop);
-  var currentIndex=0;
-  var isScrolling=false;
-  var scrollTimeout;
-
-  function scrollToIndex(index){
-    index=Math.max(0,Math.min(index,snapPoints.length-1));
-    if(index===currentIndex)return;
-    isScrolling=true;
-    currentIndex=index;
-    window.scrollTo({top:snapPoints[index],behavior:'smooth'});
-    clearTimeout(scrollTimeout);
-    scrollTimeout=setTimeout(function(){isScrolling=false},800);
-  }
-
-  window.addEventListener('wheel',function(e){
-    e.preventDefault();
-    if(isScrolling)return;
-    if(e.deltaY>0){scrollToIndex(currentIndex+1)}
-    else if(e.deltaY<0){scrollToIndex(currentIndex-1)}
-  },{passive:false});
-
-  var touchStartY=0;
-  window.addEventListener('touchstart',function(e){touchStartY=e.touches[0].clientY},{passive:true});
-  window.addEventListener('touchend',function(e){
-    if(isScrolling)return;
-    var diff=touchStartY-e.changedTouches[0].clientY;
-    if(Math.abs(diff)>50){
-      if(diff>0){scrollToIndex(currentIndex+1)}
-      else{scrollToIndex(currentIndex-1)}
-    }
-  },{passive:true});
-
-  window.addEventListener('resize',function(){
-    snapPoints=[];
-    sections.forEach(function(s){snapPoints.push(s.offsetTop)});
-    if(footer)snapPoints.push(footer.offsetTop);
-    currentIndex=Math.max(0,Math.min(currentIndex,snapPoints.length-1));
-  });
-
   /* ---- Glow Animation ---- */
   var glow1=document.getElementById('glow1');
   var glow2=document.getElementById('glow2');

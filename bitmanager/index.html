@@ -216,6 +216,8 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
 .footer-col a{display:block;font-size:13px;color:var(--fg-3);padding:4px 0;transition:color .2s;text-align:center}
 .footer-col a:hover{color:var(--fg)}
 .footer-bottom{border-top:1px solid var(--border);margin-top:36px;padding-top:24px;display:flex;justify-content:center;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--fg-4)}
+.footer-bottom a{color:var(--fg-4);text-decoration:none;transition:color .2s}
+.footer-bottom a:hover{color:var(--fg)}
 
 /* ===== Focus ===== */
 *:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:4px}
@@ -266,9 +268,9 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
       <a href="#pricing" data-od-id="nav-pricing">定价</a>
       <a href="#faq" data-od-id="nav-faq">FAQ</a>
     </div>
-    <a href="https://apps.apple.com/cn/app/bitmanager/id6758107637" target="_blank" rel="noopener" class="nav-cta" data-od-id="nav-download">下载</a>
+    <a href="mailto:liutimo@foxmail.com" class="nav-cta" data-od-id="nav-download">联系我们</a>
     <div class="nav-mobile-menu">
-      <a href="https://apps.apple.com/cn/app/bitmanager/id6758107637" target="_blank" rel="noopener" class="nav-cta">下载</a>
+      <a href="mailto:liutimo@foxmail.com" class="nav-cta">联系我们</a>
     </div>
   </div>
 </nav>
@@ -427,7 +429,7 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
       <div class="price-card" data-od-id="price-free">
         <div class="plan">免费版</div>
         <div class="amount">
-          <span class="num">¥0</span>
+          <span class="num">免费</span>
         </div>
         <div class="desc">核心功能，永久免费</div>
         <ul>
@@ -443,9 +445,8 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
         <div class="tag">推荐</div>
         <div class="plan">Pro 版</div>
         <div class="amount">
-          <span class="num">¥18</span>
-          <span class="per">/月</span>
-          <span class="year">或 ¥128 / 年</span>
+          <span class="num">订阅制</span>
+          <span class="year">价格以 App Store 为准</span>
         </div>
         <div class="desc">解锁全部高级功能</div>
         <ul>
@@ -517,16 +518,12 @@ section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction
           <a href="#">使用文档</a>
           <a href="#">联系支持</a>
         </div>
-        <div class="footer-col">
-          <h4>法律</h4>
-          <a href="#">隐私政策</a>
-          <a href="#">服务条款</a>
-        </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2025 BitManager. 保留所有权利。</span>
-      <span>Made for self-hosters.</span>
+      <a href="#">隐私政策</a>
+      <a href="#">服务条款</a>
     </div>
   </div>
 </footer>
